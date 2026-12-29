@@ -4,14 +4,14 @@
 # and cloudflared picks the first rule that matches (hostname, and path if
 # given). The last rule must match everything.
 #
-# DNS: a proxied wildcard CNAME *.tusorihomelab.org → <tunnel-id>.cfargotunnel.com
+# DNS: a proxied wildcard CNAME *.tusorihomelab.org → 8ad6b524-ae5d-4f66-a5b2-70987df897b1.cfargotunnel.com
 # sends every subdomain to this tunnel, so a new hostname only needs a rule
 # here. Cloudflare Access applications (docs/immich-auth.md) are separate and
 # still configured in the Zero Trust dashboard.
 #
 # The tunnel ID is not a secret (it is in the DNS records); the tunnel's
 # credentials are, and come from the cloudflared-credentials Secret.
-tunnel: <tunnel-id>
+tunnel: 8ad6b524-ae5d-4f66-a5b2-70987df897b1
 credentials-file: /etc/cloudflared/creds/credentials.json
 
 ingress:

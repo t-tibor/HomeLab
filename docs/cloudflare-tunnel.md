@@ -21,7 +21,7 @@ Browser ──► Cloudflare edge ──► (Cloudflare Access, where an Access 
 | Ingress rules (hostname → service) | `manifests/cloudflared/config.yaml`, in Git |
 | Tunnel ID | `tunnel:` in the same file. Not a secret: it is in the DNS records |
 | Tunnel credentials (`credentials.json`) | Secret `cloudflared-credentials` in namespace `cloudflared`, created by hand from `.local/` (template: `manifests/cloudflared/credentials-secret-template.yaml`) |
-| DNS | One proxied wildcard CNAME `*.tusorihomelab.org` → `<tunnel-id>.cfargotunnel.com`, set once in the Cloudflare DNS dashboard |
+| DNS | One proxied wildcard CNAME `*.tusorihomelab.org` → `8ad6b524-ae5d-4f66-a5b2-70987df897b1.cfargotunnel.com`, set once in the Cloudflare DNS dashboard |
 | Who may log in | Cloudflare Access applications, in the Zero Trust dashboard (not in Git), e.g. [immich-auth.md](immich-auth.md) |
 
 Because of the wildcard record every subdomain reaches the tunnel, and a hostname without an ingress rule gets the catch-all `404`. The `config.yaml` is mounted from a ConfigMap that kustomize names with a hash of its content, so any change to it restarts the pod and cloudflared reads the new rules (it reads the file only at startup). The restart drops open connections for a few seconds.
@@ -69,7 +69,7 @@ One-time steps, done when this setup was introduced. They cause a short outage (
      --from-file=credentials.json=.local/cloudflared/<tunnel-id>.json
    ```
 
-4. **Add the wildcard DNS record**: Cloudflare dashboard → `tusorihomelab.org` → DNS → add `CNAME`, name `*`, target `<tunnel-id>.cfargotunnel.com`, *Proxied*. Existing records for specific names (e.g. `immich`) win over the wildcard, so nothing changes yet.
+4. **Add the wildcard DNS record**: Cloudflare dashboard → `tusorihomelab.org` → DNS → add `CNAME`, name `*`, target `8ad6b524-ae5d-4f66-a5b2-70987df897b1.cfargotunnel.com`, *Proxied*. Existing records for specific names (e.g. `immich`) win over the wildcard, so nothing changes yet.
 5. **Merge the PR.** Argo CD deletes the old `cloudflared-deployment` and starts `cloudflared`. From here the old hostnames are down until step 6. Wait for the new pod to log `Registered tunnel connection`:
 
    ```bash
