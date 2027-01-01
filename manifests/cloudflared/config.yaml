@@ -40,16 +40,6 @@ ingress:
   - hostname: headlamp.tusorihomelab.org
     service: http://headlamp.kube-system.svc.cluster.local:80
 
-  # GitHub push webhook for Argo CD, so it syncs right after a merge instead
-  # of polling every three minutes. Only this one path is exposed on this
-  # hostname; anything else gets the 404 below (the UI is on
-  # argocd.tusorihomelab.org, behind Access). No Cloudflare Access app on
-  # this hostname: GitHub can't log in. Argo CD checks the webhook's shared
-  # secret instead.
-  - hostname: argocd-webhook.tusorihomelab.org
-    path: ^/api/webhook$
-    service: http://argocd-server.argocd.svc.cluster.local:80
-
   # Anything else, including unknown subdomains caught by the wildcard DNS
   # record.
   - service: http_status:404

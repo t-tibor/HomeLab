@@ -37,7 +37,6 @@ Because of the wildcard record every subdomain reaches the tunnel, and a hostnam
 | `homeassistant.tusorihomelab.org` | `homeassistant.smart-home:8123` | check the dashboard |
 | `zigbee2mqtt.tusorihomelab.org` | `zigbee2mqtt.smart-home:8080` | `Zigbee2Mqtt` |
 | `headlamp.tusorihomelab.org` | `headlamp.kube-system:80` | `Headlamp` |
-| `argocd-webhook.tusorihomelab.org`, path `^/api/webhook$` only | `argocd-server.argocd:80` | none: GitHub can't log in; Argo CD checks the webhook secret. Every other path is `404` |
 
 The `home-lab` Access app covers `monitoring` and two more hostnames; the dashboard shows which. Access apps are tied to hostnames, not to the tunnel, so they keep working through the switch.
 
@@ -91,10 +90,8 @@ One-time steps, done when this setup was introduced. They cause a short outage (
    # Immich through Access with the mobile service token: expect 200 and {"res":"pong"}
    curl -si -H "CF-Access-Client-Id: <id>" -H "CF-Access-Client-Secret: <secret>" \
      https://immich.tusorihomelab.org/api/server/ping
-   # Argo CD webhook: expect a 4xx from Argo CD (no valid GitHub payload), not 404 or 502
-   curl -si -X POST https://argocd-webhook.tusorihomelab.org/api/webhook
-   # Anything else on that host: expect 404 from cloudflared
-   curl -si https://argocd-webhook.tusorihomelab.org/
+   # A hostname without a rule: expect 404 from cloudflared
+   curl -si https://does-not-exist.tusorihomelab.org/
    ```
 
 8. **Clean up**: delete the old tunnel in the dashboard (Networks → Tunnels → old tunnel → Delete) and the old token secret: `kubectl -n cloudflared delete secret cloudflared-tunnel-token`. The old tunnel also had routes for `n8n` and `openclaw`, both removed apps; they get no rule in the new tunnel, so delete their DNS records and the `openclaw` Access app (the wildcard then answers them with `404`).
