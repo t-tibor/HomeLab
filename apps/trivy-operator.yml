@@ -12,7 +12,7 @@ spec:
     helm:
       valueFiles:
         - $values/manifests/trivy-operator/values.yaml
-  - repoURL: https://github.com/t-tibor/HomeLabArgoCD.git
+  - repoURL: https://github.com/t-tibor/HomeLab.git
     targetRevision: main
     path: manifests/trivy-operator
     ref: values

@@ -1,8 +1,13 @@
-# HomeLab ArgoCD
+# HomeLab
 
-GitOps configuration for a two-node Raspberry Pi [k3s](https://k3s.io/) cluster at home, deployed by [Argo CD](https://argo-cd.readthedocs.io/).
+GitOps repo for a two-node Raspberry Pi [k3s](https://k3s.io/) cluster at home: the setup of the nodes and the apps running on them, described as code. It has two parts:
 
-This repo is the source of truth for what runs on the cluster. You change the cluster by changing YAML here and merging it to `main`; Argo CD notices the change and applies it. There is no application code, build or test tooling, only Kubernetes manifests, Helm values and Argo CD `Application` definitions, plus the OS and k3s setup of both nodes in [infra/](infra/) (an Ansible playbook, see [docs/node-provisioning.md](docs/node-provisioning.md)).
+| Part | Tool | Folders | How a change gets applied |
+|---|---|---|---|
+| **Cluster**: what runs on Kubernetes | [Argo CD](https://argo-cd.readthedocs.io/) | [apps/](apps/), [manifests/](manifests/), [bootstrap/](bootstrap/) | Merge to `main`; Argo CD notices and applies it (except `bootstrap/`, applied by hand) |
+| **Nodes**: OS settings, k3s, node labels | [Ansible](https://docs.ansible.com/) | [infra/](infra/) | Run the playbook from a laptop, see [docs/node-provisioning.md](docs/node-provisioning.md) |
+
+There is no application code, build or test tooling, only Kubernetes manifests, Helm values, Argo CD `Application` definitions, the Ansible playbook and a few helper scripts.
 
 New here? Read [How it works](#how-it-works) first, then [Making changes](#making-changes).
 
@@ -41,7 +46,7 @@ Every child `Application` follows the same pattern; keep new apps consistent wit
 - `destination.server: https://kubernetes.default.svc` (single in-cluster target),
 - `syncPolicy.automated` with `prune: true` and `selfHeal: true`, so Git always wins over manual changes in the cluster,
 - `syncOptions: [CreateNamespace=true]`,
-- `repoURL: https://github.com/t-tibor/HomeLabArgoCD(.git)`, `targetRevision: main`.
+- `repoURL: https://github.com/t-tibor/HomeLab(.git)`, `targetRevision: main`.
 
 ### Sync order
 

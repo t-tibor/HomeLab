@@ -15,7 +15,7 @@ spec:
       releaseName: headlamp
       valueFiles:
         - $values/manifests/headlamp/values.yaml
-  - repoURL: https://github.com/t-tibor/HomeLabArgoCD.git
+  - repoURL: https://github.com/t-tibor/HomeLab.git
     targetRevision: main
     path: manifests/headlamp
     ref: values
