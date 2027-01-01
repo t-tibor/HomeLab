@@ -15,6 +15,11 @@ kubeEtcd:
   enabled: false
 kubeScheduler:
   enabled: false
+# kube-proxy also runs inside the k3s binary, so the chart's Service finds no
+# pods and its KubeProxyDown alert would always fire. The kubeproxy_* metrics
+# arrive through the kubelet target instead (job="kubelet").
+kubeProxy:
+  enabled: false
 
 prometheus:
   prometheusSpec:
