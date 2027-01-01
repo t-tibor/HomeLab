@@ -8,7 +8,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/t-tibor/HomeLabArgoCD
+    repoURL: https://github.com/t-tibor/HomeLab
     targetRevision: main
     path: manifests/openclaw
 

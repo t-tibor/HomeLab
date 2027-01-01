@@ -21,7 +21,7 @@ spec:
       skipSchemaValidation: true
       valueFiles:
         - $values/manifests/immich/values.yml
-  - repoURL: https://github.com/t-tibor/HomeLabArgoCD.git
+  - repoURL: https://github.com/t-tibor/HomeLab.git
     targetRevision: main
     path: manifests/immich
     ref: values

@@ -12,7 +12,7 @@ spec:
     helm:
       valueFiles:
         - $values/manifests/mcp-prometheus/values.yml
-  - repoURL: https://github.com/t-tibor/HomeLabArgoCD.git
+  - repoURL: https://github.com/t-tibor/HomeLab.git
     targetRevision: main
     path: manifests/mcp-prometheus
     ref: values

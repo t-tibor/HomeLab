@@ -19,7 +19,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/t-tibor/HomeLabArgoCD.git
+    repoURL: https://github.com/t-tibor/HomeLab.git
     targetRevision: main
     path: manifests/argocd
   destination:

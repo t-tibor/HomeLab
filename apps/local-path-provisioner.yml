@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/t-tibor/HomeLabArgoCD.git
+    repoURL: https://github.com/t-tibor/HomeLab.git
     path: manifests/local-path-provisioner
     targetRevision: main
   destination:
